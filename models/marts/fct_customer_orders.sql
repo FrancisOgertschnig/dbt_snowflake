@@ -1,3 +1,9 @@
+{{
+    config(
+        materialized='incremental'
+    )
+}}
+
 with 
 
 -- Import CTEs
@@ -87,5 +93,8 @@ final as (
 -- Simple Select Statment
 
 select * from final
-
-
+{% if is_incremental() %}
+    -- this filter will only be applied on an incremental run
+    where order_placed_at > (select max(order_placed_at) from {{ this }}) 
+{% endif %}
+order by order_placed_at desc
