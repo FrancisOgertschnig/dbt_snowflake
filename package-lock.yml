@@ -8,4 +8,7 @@ packages:
 - package: dbt-labs/dbt_utils
   name: dbt_utils
   version: 1.4.2
-sha1_hash: 15b009f89d3ecc103e1505580918048b878b841b
+- package: gitlabhq/snowflake_spend
+  name: snowflake_spend
+  version: 1.2.0
+sha1_hash: 9ff21984be9b0a8a958c056c024afbcd2cc11a1c
